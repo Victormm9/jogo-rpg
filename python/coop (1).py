@@ -257,7 +257,7 @@ def distress():
         clear()
 
 def pray():
-    global p1, p1hp, p1maxHP, p2, p2hp, p2sp, heal
+    global p1, p1hp, p1maxHP, p2, p2hp, p2sp, heal, damageHealed
     if p2sp < 10:
         print("SP insuficiente.")
         wait()
@@ -1163,7 +1163,7 @@ def p2menu():
                 return
 
 def p2magic():
-    global p1hp, p1sp, p1atk, p1maxHP, p2hp, p2sp, p2MaxSP, enemyhp, heal, skipP1, skipP2, p1, p2, p2MotivateATK, p2Parry, p2Ult, parryActive, p2ultCharge, defDebuff, defDebuffTurns, atkDebuff, atkDebuffTurns, skipEnemy, damageDealt, p2Damage
+    global p1hp, p1sp, p1atk, p1maxHP, p2hp, p2sp, p2MaxSP, enemyhp, heal, skipP1, skipP2, p1, p2, p2MotivateATK, p2Parry, p2Ult, parryActive, p2ultCharge, defDebuff, defDebuffTurns, atkDebuff, atkDebuffTurns, skipEnemy, damageHealed, p2Damage
     while True:
         p2stats()
         print(f"------------------------{p2} - Magia--------------------------")
