@@ -66,6 +66,7 @@ p2fireTurns = 0
 p2ultCharge = 0
 rabbitTurn = 0
 p2Damage = 0
+damageHealed = 0
 if p2ultCharge > 100:
     p2ultCharge = 100
 p2 = str(input("Nome do 2º jogador: "))
@@ -291,6 +292,7 @@ def pray():
                 p1hp += (heal + p2magBonus)
                 if p1hp > p1maxHP:
                     p1hp = p1maxHP
+                damageHealed += (heal + p2magBonus)
                 return True
         elif healChoice == 2:
             if p2hp <= 0:
@@ -308,6 +310,7 @@ def pray():
                 p2hp += (heal + p2magBonus)
                 if p2hp > 80:
                     p2hp = 80
+                damageHealed += (heal + p2magBonus)
                 return True
         elif healChoice == 3:
             clear()
@@ -1264,6 +1267,7 @@ def p2magic():
                     p2hp += (15 + p2magBonus)
                     if p2hp > 80:
                         p2hp = 80
+                damageHealed += (15 + p2magBonus)
                 return True
             elif songChoice == 2:
                 p2sp -= 20
@@ -2042,6 +2046,6 @@ elif enemyhp <= 0:
     print(f"Dano total levado: {damageTaken}")
     print(f"Dano total causado: {damageDealt}")
     print(f"Dano de {p1}: {p1Damage}")
-    print(f"Dano de {p2}: {p2Damage}")
+    print(f"HP curado de {p2}: {damageHealed}")
     print(f"Upgrades totais: {totalUpgrades}")
     print(f"Melhor jogador: {melhor_jogador}")
