@@ -47,6 +47,7 @@ ult = False
 abilityCharge = False
 speed = False
 invAccess = False
+p1upgradeDoubled = False
 inventory = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 damageDealt = 0
 damageTaken = 0
@@ -88,6 +89,7 @@ parryActive = False
 wolfActive = False
 rabbitActive = False
 p2Sacrifice = False
+p2upgradeDoubled = False
 
 # estatisticas do inimigo
 enemyhp = 425
@@ -823,7 +825,7 @@ def p1menu():
             return
 
 def p1abilities():
-    global p1hp, p1sp, p1atk, p1atkBonus, p1slashBonus, p1maxHP, p2hp, p2sp, enemyhp, skipP1, skipP2, skipEnemy, enemyFrozen, p1block, p1MotivateATK, abilityCharge, p1Ult, defDebuff, defDebuffTurns, speed, speedTurns, enemyOnFire, enemyfireTurns, damageDealt, p1Damage, taunt, tauntActive, tauntTurns
+    global p1hp, p1sp, p1atk, p1atkBonus, p1slashBonus, p1maxHP, p2hp, p2sp, enemyhp, skipP1, skipP2, skipEnemy, enemyFrozen, p1block, p1MotivateATK, abilityCharge, p1Ult, defDebuff, defDebuffTurns, speed, speedTurns, enemyOnFire, enemyfireTurns, damageDealt, p1Damage, taunt, tauntActive, tauntTurns, p1upgradeDoubled
     while True:
         p1stats()
         print(f"------------------------{p1} - Habilidades--------------------------")
@@ -832,15 +834,15 @@ def p1abilities():
         print("[7] Fire - Dano de fogo com baixa chance de Burn (8 SP)")
         print("[8] Adrenaline - Jogadores tem chance de desviar de ataques por 3 turnos (9 SP)")
         abilityChoice = [5, 6, 7, 8, 0]
-        if lifeSteal == True:
-            roubo_preview = int(p1maxHP * 0.25)
-            print(f"[9] Life Steal - Rouba {roubo_preview} HP (25% do HP máx.) do inimigo para si mesmo. (10 SP)")
+        if taunt == True:
+            print(f"[9] Taunt - Provoca o inimigo, diminuindo a precisão dele e forçando-o a atacar {p1} (9 SP)")
             abilityChoice.append(9)
         if charge == True:
             print("[10] Charge - Aumenta o ataque e a chance de crítico pro próximo ataque (12 SP)")
             abilityChoice.append(10)
-        if taunt == True:
-            print(f"[11] Taunt - Provoca o inimigo, diminuindo a precisão dele e forçando-o a atacar {p1} (9 SP)")
+        if lifeSteal == True:
+            roubo_preview = int(p1maxHP * 0.25)
+            print(f"[11] Life Steal - Rouba {roubo_preview} HP (25% do HP máx.) do inimigo para si mesmo. (10 SP)")
             abilityChoice.append(11)
         if ult == True:
             ult_dmg = 75 + p1atk + p1atkBonus
@@ -976,7 +978,7 @@ def p1abilities():
             wait()
             clear()
             return True
-        elif p1ability == 9:
+        elif p1ability == 11:
             if p1sp < 10:
                 print("SP insuficiente!")
                 wait()
@@ -999,7 +1001,7 @@ def p1abilities():
         elif p1ability == 10:
             if isCharged():
                 return True
-        elif p1ability == 11:
+        elif p1ability == 9:
             if p1sp < 9:
                 print("SP insuficiente!")
                 wait()
@@ -1054,18 +1056,21 @@ def p1cards():
     global p1atkBonus, p1defBonus, p1slashBonus, taunt, lifeSteal, ult, p1, p1sp, p1hp, p1maxHP, charge, turns, invAccess, totalUpgrades
     print(f"------------------{p1} - UPGRADE-----------------")
     atkDouble = random.randint(1, 5)
-    if atkDouble == 5:
+    if atkDouble == 5 and p1upgradeDoubled == False:
         print("[1] ATK++++  |  (2X) Aumenta seu ataque em 6.")
+        p1upgradeDoubled = True
     else:
         print("[1] ATK++  |  Aumenta seu ataque em 3.")
     defDouble = random.randint(1, 5)
-    if defDouble == 5:
+    if defDouble == 5 and p1upgradeDoubled == False:
         print("[2] DEF++++  |  (2X) Aumenta sua defesa em 6.")
+        p1upgradeDoubled = True
     else:
         print("[2] DEF++  |  Aumenta sua defesa em 3.")
     hpDouble = random.randint(1, 5)
-    if hpDouble == 5:
+    if hpDouble == 5 and p1upgradeDoubled == False:
         print("[3] HP++++   |  (2X) Aprimora seu HP máximo em 20.")
+        p1upgradeDoubled = True
     else:
         print("[3] HP++   |  Aprimora seu HP máximo em 10.")
     options = [1, 2, 3]
@@ -1244,7 +1249,7 @@ def p2menu():
                 return
 
 def p2magic():
-    global p1hp, p1sp, p1atk, p1maxHP, p2hp, p2sp, p2MaxSP, enemyhp, heal, skipP1, skipP2, p1, p2, p2MotivateATK, p2Parry, p2Ult, parryActive, p2ultCharge, defDebuff, defDebuffTurns, atkDebuff, atkDebuffTurns, skipEnemy, enemyFrozen, enemyOnFire, damageDealt, p2Damage
+    global p1hp, p1sp, p1atk, p1maxHP, p2hp, p2sp, p2MaxSP, enemyhp, heal, skipP1, skipP2, p1, p2, p2MotivateATK, p2Parry, p2Ult, parryActive, p2ultCharge, defDebuff, defDebuffTurns, atkDebuff, atkDebuffTurns, skipEnemy, enemyFrozen, enemyOnFire, damageDealt, p2Damage, p2upgradeDoubled
     while True:
         p2stats()
         print(f"------------------------{p2} - Magia--------------------------")
@@ -1252,7 +1257,6 @@ def p2magic():
         print(f"[6] Pray - Restaura {heal + p2magBonus} HP para o jogador de escolha (10 SP)")
         print("[7] Motivate - Aumenta a defesa e dobra o dano do próximo ataque do jogador de escolha (15 SP)")
         print(f"[8] Health Song - Cura ambos os jogadores ou revive {p1} (20 SP)")
-        print("[0] Voltar")
         magicOptions = [5, 6, 7, 8, 0]
         if p2Parry == True:
             print("[9] Parry - Prepara uma postura por 1 turno que reflete o ataque e derruba o inimigo (18 SP)")
@@ -1263,6 +1267,7 @@ def p2magic():
         if p2Parry == True and p2Summon == True and p2Sacrifice == True:
             print(f"[11] Ult - 50 de dano ao inimigo, diminui o ataque e defesa dele, e restaura SP por completo. (40 HP) ({p2ultCharge}%)")
             magicOptions.append(11)
+        print("[0] Voltar")
         try:
             p2action = int(input("O que fazer: "))
         except ValueError:
@@ -1390,6 +1395,7 @@ def p2magic():
             p2hp -= 20
             wait()
             clear()
+            return True
         elif p2action == 11:
             if p2ultCharge < 100 or p2hp < 41:
                 print("Carga ou HP insuficiente!")
@@ -1418,21 +1424,24 @@ def p2magic():
             return False
 
 def p2cards():
-    global p2magBonus, p2defBonus, p2sp, p2, p2MaxSP, p2Summon, p2Parry, p2Sacrifice, p2Ult, turns, totalUpgrades
+    global p2magBonus, p2defBonus, p2sp, p2, p2MaxSP, p2Summon, p2Parry, p2Sacrifice, p2Ult, turns, totalUpgrades, p2upgradeDoubled
     print(f"------------------{p2} - UPGRADE-----------------")
     magDouble = random.randint(1, 5)
-    if magDouble == 5:
+    if magDouble == 5 and p2upgradeDoubled == False:
         print("[1] MAG++++  |  (2X) Melhora sua magia em 6.")
+        p2upgradeDoubled = True
     else:
         print("[1] MAG++  |  Melhora sua magia.")
     defDouble = random.randint(1, 5)
-    if defDouble == 5:
+    if defDouble == 5 and p2upgradeDoubled == False:
         print("[2] DEF++++  |  (2X) Aumenta sua defesa em 6.")
+        p2upgradeDoubled = True
     else:
         print("[2] DEF++  |  Aumenta sua defesa.")
     spDouble = random.randint(1, 5)
-    if spDouble == 5:
+    if spDouble == 5 and p2upgradeDoubled == False:
         print("[3] SP++++   |  (2X) Aprimora seu SP máximo em 20.")
+        p2upgradeDoubled = True
     else:
         print("[3] SP++   |  Aprimora seu SP máximo.")
     p2options = [1, 2, 3]
