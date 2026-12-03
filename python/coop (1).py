@@ -1283,8 +1283,9 @@ def p2magic():
                 ice *= 2
                 p2MotivateATK = False
             if enemyOnFire:
-                ice *= 1.5
-                print("Choque térmico! Dano do gelo ampliado contra o inimigo em chamas!")
+                ice = int(ice * 1.5)
+                print("Choque térmico! Dano do gelo ampliado contra o inimigo em chamas! O fogo foi apagado...")
+                enemyOnFire = False
             if defDebuff:
                 ice += 7
                 defDebuffTurns += 1
