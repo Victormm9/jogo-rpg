@@ -47,7 +47,6 @@ ult = False
 abilityCharge = False
 speed = False
 invAccess = False
-p1upgradeDoubled = False
 inventory = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 damageDealt = 0
 damageTaken = 0
@@ -1056,21 +1055,18 @@ def p1cards():
     global p1atkBonus, p1defBonus, p1slashBonus, taunt, lifeSteal, ult, p1, p1sp, p1hp, p1maxHP, charge, turns, invAccess, totalUpgrades
     print(f"------------------{p1} - UPGRADE-----------------")
     atkDouble = random.randint(1, 5)
-    if atkDouble == 5 and p1upgradeDoubled == False:
+    if atkDouble == 5:
         print("[1] ATK++++  |  (2X) Aumenta seu ataque em 6.")
-        p1upgradeDoubled = True
     else:
         print("[1] ATK++  |  Aumenta seu ataque em 3.")
     defDouble = random.randint(1, 5)
-    if defDouble == 5 and p1upgradeDoubled == False:
+    if defDouble == 5:
         print("[2] DEF++++  |  (2X) Aumenta sua defesa em 6.")
-        p1upgradeDoubled = True
     else:
         print("[2] DEF++  |  Aumenta sua defesa em 3.")
     hpDouble = random.randint(1, 5)
-    if hpDouble == 5 and p1upgradeDoubled == False:
+    if hpDouble == 5:
         print("[3] HP++++   |  (2X) Aprimora seu HP máximo em 20.")
-        p1upgradeDoubled = True
     else:
         print("[3] HP++   |  Aprimora seu HP máximo em 10.")
     options = [1, 2, 3]
@@ -1288,8 +1284,8 @@ def p2magic():
                 ice *= 2
                 p2MotivateATK = False
             if enemyOnFire:
-                ice *= 2
-                print("Choque térmico! Dano do gelo dobrado contra o inimigo em chamas!")
+                ice *= 1.5
+                print("Choque térmico! Dano do gelo ampliado contra o inimigo em chamas!")
             if defDebuff:
                 ice += 7
                 defDebuffTurns += 1
@@ -1390,8 +1386,12 @@ def p2magic():
                 continue
             print("Sacrificou HP por SP!")
             print("-------------------------------------------------------------")
-            p1sp += int(p1sp / 2)
-            p2sp += int(p2sp / 2)
+            p1sp += 15
+            if p1sp > 30:
+                p1sp = 30
+            p2sp += int(p2MaxSP / 2)
+            if p2sp > p2MaxSP:
+                p2sp = p2MaxSP
             p2hp -= 20
             wait()
             clear()
