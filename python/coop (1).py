@@ -88,7 +88,6 @@ parryActive = False
 wolfActive = False
 rabbitActive = False
 p2Sacrifice = False
-p2upgradeDoubled = False
 
 # estatisticas do inimigo
 enemyhp = 425
@@ -1424,24 +1423,21 @@ def p2magic():
             return False
 
 def p2cards():
-    global p2magBonus, p2defBonus, p2sp, p2, p2MaxSP, p2Summon, p2Parry, p2Sacrifice, p2Ult, turns, totalUpgrades, p2upgradeDoubled
+    global p2magBonus, p2defBonus, p2sp, p2, p2MaxSP, p2Summon, p2Parry, p2Sacrifice, p2Ult, turns, totalUpgrades
     print(f"------------------{p2} - UPGRADE-----------------")
     magDouble = random.randint(1, 5)
-    if magDouble == 5 and p2upgradeDoubled == False:
+    if magDouble == 5:
         print("[1] MAG++++  |  (2X) Melhora sua magia em 6.")
-        p2upgradeDoubled = True
     else:
         print("[1] MAG++  |  Melhora sua magia.")
     defDouble = random.randint(1, 5)
-    if defDouble == 5 and p2upgradeDoubled == False:
+    if defDouble == 5:
         print("[2] DEF++++  |  (2X) Aumenta sua defesa em 6.")
-        p2upgradeDoubled = True
     else:
         print("[2] DEF++  |  Aumenta sua defesa.")
     spDouble = random.randint(1, 5)
-    if spDouble == 5 and p2upgradeDoubled == False:
+    if spDouble == 5:
         print("[3] SP++++   |  (2X) Aprimora seu SP máximo em 20.")
-        p2upgradeDoubled = True
     else:
         print("[3] SP++   |  Aprimora seu SP máximo.")
     p2options = [1, 2, 3]
